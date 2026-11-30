@@ -8,7 +8,7 @@
 //   e = enable driver (EN LOW, motor holds)     d = disable driver (EN HIGH, motor freewheels)
 //   q = +1/4 turn (400 steps)   f = +1 turn (1600 steps)   F = +10 turns
 //   b = -1 turn                 B = -10 turns
-//   1..4 = speed 200 / 800 / 1600 / 3200 steps per second
+//   1..4 = speed 200 / 400 / 800 / 1200 steps per second (starts at 400)
 //   s = slow to a stop          r = reset after an E-stop   p = print status   h = help
 //
 // Hardware rows checked (master doc Rev E, ESP32 pin map; skill section 2.2):
@@ -35,8 +35,9 @@ constexpr int32_t  STEPS_PER_REV     = 200 * 8;  // 1.8 degree motor = 200 full 
 constexpr int32_t  ACCEL_STEPS_S2    = 2000;     // acceleration in steps/s^2: gentle, reaches 1600 steps/s in 0.8 s
 constexpr uint32_t ENABLE_SETTLE_MS  = 150;      // v2.5 rule: wait 150 ms after EN goes LOW before the first step
 constexpr uint32_t SENSE_DEBOUNCE_MS = 5;        // GPIO34 must stay LOW this long before we call it an E-stop
-constexpr uint32_t SPEEDS_HZ[] = {200, 800, 1600, 3200};  // keys 1..4, in steps per second
-                                                          // 1600 steps/s = 1 motor turn per second (60 rpm)
+constexpr uint32_t SPEEDS_HZ[] = {200, 400, 800, 1200};   // keys 1..4, in steps per second (retest guide:
+                                                          //   stage 3 at 400, stage 4 at 800 and 1200)
+                                                          // 1600 steps/s would be 1 motor turn per second (60 rpm)
 
 // ---------- Objects (library types, our variable names) ----------
 FastAccelStepperEngine engine;       // owns the ESP32 hardware that generates step pulses
@@ -48,14 +49,14 @@ uint32_t enabledAtMs   = 0;          // when EN went LOW, for the 150 ms settle 
 bool     estopLatched  = false;      // true after motion power was lost, until you type r
 bool     senseWasLow   = false;      // debounce helper: was GPIO34 LOW on the last pass?
 uint32_t senseLowSince = 0;          // debounce helper: when GPIO34 first read LOW
-uint32_t speedHz       = SPEEDS_HZ[1];  // start at 800 steps/s (half a turn per second)
+uint32_t speedHz       = SPEEDS_HZ[1];  // start at 400 steps/s (a quarter turn per second)
 
 // Is motion power present right now? (one raw read, no debounce)
 bool senseHigh() { return digitalRead(PIN_SENSE) == HIGH; }
 
 void printHelp() {
   Serial.println("Keys: e=enable d=disable  q=+1/4 turn f=+1 F=+10 b=-1 B=-10");
-  Serial.println("      1..4=speed 200/800/1600/3200 steps/s  s=stop  r=reset E-stop  p=status  h=help");
+  Serial.println("      1..4=speed 200/400/800/1200 steps/s  s=stop  r=reset E-stop  p=status  h=help");
 }
 
 void printStatus() {
