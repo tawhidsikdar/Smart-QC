@@ -4,7 +4,8 @@ Errors that are not solved yet, or whose cause is only a guess. Add new ones at 
 When one is solved, move it to "Closed" with the date, what fixed it and how it was checked.
 
 Hardware: Rev E carrier board, TMC2209 module, 17HS8401 motor (free shaft), 24 V PSU, ESP32-WROOM dev board.
-Firmware: `firmware/src/bench/stepper_test.cpp` (env `stepper_test`), `firmware/src/bench/light_test.cpp` (env `light_test`).
+Firmware: `firmware/src/bench/stepper_test.cpp` (env `stepper_test`), `firmware/src/bench/light_test.cpp` (env `light_test`),
+`firmware/src/bench/servo_test.cpp` (env `servo_test`).
 Board numbering: ESP32 #1 (died 28 Nov), #2 (retired 30 Nov), #3 (fitted 30 Nov, COM4). Driver #1 and #2 dead, #3 fitted.
 
 ## Open
@@ -118,4 +119,13 @@ Board numbering: ESP32 #1 (died 28 Nov), #2 (retired 30 Nov), #3 (fitted 30 Nov,
 
 ## Closed
 
-(none yet)
+### 14. Back light: odd readings (2.25 V, then "12 V all the time") - closed 5 Dec
+- Seen: user read 2.25 V "always" on the back light, later 12 V continuously. Gate side was correct with the light off:
+  U5 pin 14 (22R) 5.0 V, U5 pin 12 (24R) 0.16 V, Q2 gate (42AE) 0 V.
+- Cause: the back strip's ground-side (LED-) solder joint under the board had come undone; the +12V pad was still
+  soldered. Rev E switches the strips on the low side, so strip + (T12, 48AE) reads 12 V at all times by design, and
+  with LED- open the strip cannot light and the LED- node floats (odd values such as 2.25 V). The 30 Nov light test
+  passed, so the joint failed after that.
+- Fixed: joint resoldered. Checked: `light_test` top then back at 100% for 32 s each; user confirmed both strips lit
+  ("the board is perfect"). LED- on-state voltage was not reported.
+- Remember: the strip's "GND" pad is a switched ground. With the light OFF it does not read 0 V against board GND.
