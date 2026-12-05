@@ -9,6 +9,17 @@ Board numbering: ESP32 #1 (died 28 Nov), #2 (retired 30 Nov), #3 (fitted 30 Nov,
 
 ## Open
 
+### 13. Firmware: a servo PWM write can stall the loop for up to 40 ms (5 Dec)
+- Seen: `servo_test` (GPIO18, LEDC 50 Hz, 16-bit). The first sweep wrote the duty every 2 ms and ran about 20x slower
+  than designed. Measured with micros() around `ledcWrite()`: 17 us when the previous update had already been applied,
+  but 23.7 ms at boot and up to 39.99 ms during a sweep. The core waits for the pending duty update to take effect at the
+  end of a PWM period; at 25 kHz (lights) that is invisible, at 50 Hz it is one or two 20 ms periods.
+- Fixed in the bench test: the sweep position is computed from elapsed time and written once per 20 ms frame
+  (1000 -> 2000 -> 1500 us now takes 2.9 s as designed). Idle loop speed: about 114,000 passes per second.
+- Still open for the real firmware: write the servo only when its target changes and at most once per frame, or move the
+  servo to MCPWM / a separate task, so a servo update can never delay the GPIO34 E-stop check and `forceStop()` by 40 ms.
+  (The E-stop still cuts motion power in hardware; this is about software reaction time.)
+
 ### 12. Suspected common cause: the PC monitor on the same mains socket (ground loop) (30 Nov)
 - Seen: motor only buzzed (item 11) and the USB link hung (item 10). After the monitor was unplugged from the same mains
   socket as the rig, the motor turned correctly: 1600 steps forward and back at 200 steps/s, several times, and the
@@ -91,6 +102,9 @@ Board numbering: ESP32 #1 (died 28 Nov), #2 (retired 30 Nov), #3 (fitted 30 Nov,
 ### 7. Short LOW spikes on GPIO34 (sense)
 - light_test sense scan: 0.02-0.12 ms LOW spikes, 1-4 % of the time, about 560-1360 Hz; pin min about 0.14 V.
 - Harmless to the 5 ms debounce, but points to ground bounce or a ground loop between ESP32 and board.
+- 5 Dec rerun (ESP32 #3, monitor state not confirmed): LOW 0.0 %, 10 changes in 1 s, longest LOW 0.02 ms; pin min 2848 mV,
+  average 3054 mV, max 3160 mV. Much cleaner than 30 Nov. Supports the ground-loop idea in item 12, and the average is now
+  close to the 3180 mV design value, so item 6 (R6) may be smaller than it looked.
 - Next checks: ESP32 GND to T8/T13 resistance, PSU V- earth bond, repeat the scan with the laptop on battery.
 
 ### 8. Dead driver #2 got very hot whenever USB was unplugged with 24 V on
