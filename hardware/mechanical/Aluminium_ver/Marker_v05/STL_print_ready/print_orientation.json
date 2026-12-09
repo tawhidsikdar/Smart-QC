@@ -1,0 +1,61 @@
+{
+ "A_rail_bracket": {
+  "orientation": "x_up",
+  "bed_contact_mm2": 4723.0,
+  "overhang_over_45deg_mm2": 462.0,
+  "height_mm": 44.0
+ },
+ "B_pen_head": {
+  "orientation": "x_up",
+  "bed_contact_mm2": 7134.0,
+  "overhang_over_45deg_mm2": 1691.0,
+  "height_mm": 54.3
+ },
+ "C_support_pad": {
+  "orientation": "flip",
+  "bed_contact_mm2": 1678.0,
+  "overhang_over_45deg_mm2": 42.0,
+  "height_mm": 26.5
+ },
+ "D_pen_carriage": {
+  "orientation": "as_is",
+  "bed_contact_mm2": 1237.0,
+  "overhang_over_45deg_mm2": 195.0,
+  "height_mm": 37.0
+ },
+ "E_carriage_cap": {
+  "orientation": "flip",
+  "bed_contact_mm2": 1182.0,
+  "overhang_over_45deg_mm2": 0.0,
+  "height_mm": 3.0
+ },
+ "F_pen_clamp": {
+  "orientation": "flip",
+  "bed_contact_mm2": 444.0,
+  "overhang_over_45deg_mm2": 189.0,
+  "height_mm": 14.0
+ },
+ "K_clamp_knob": {
+  "orientation": "x_down",
+  "bed_contact_mm2": 121.0,
+  "overhang_over_45deg_mm2": 64.0,
+  "height_mm": 8.0
+ },
+ "C2_crank": {
+  "orientation": "y_up",
+  "bed_contact_mm2": 340.0,
+  "overhang_over_45deg_mm2": 0.0,
+  "height_mm": 4.0
+ },
+ "H_height_gauge": {
+  "orientation": "as_is (floor down)",
+  "bed_contact_mm2": 1264.0,
+  "overhang_over_45deg_mm2": 0.0,
+  "height_mm": 23.0
+ },
+ "B_pen_head_as_v04_flip": {
+  "bed_contact_mm2": 87.0,
+  "overhang_over_45deg_mm2": 4421.0,
+  "height_mm": 92.5
+ }
+}
