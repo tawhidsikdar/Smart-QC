@@ -1,0 +1,16 @@
+{
+ "F_pen_clamp": {
+  "orientation": "upright (bottom on the bed), support under the two leaves only",
+  "bed_contact_mm2": 571,
+  "overhang_over_45deg_mm2": 199,
+  "height_mm": 27.8,
+  "volume_mm3": 7913.1
+ },
+ "E_carriage_cap": {
+  "orientation": "upside down (top face on the bed)",
+  "bed_contact_mm2": 1182,
+  "overhang_over_45deg_mm2": 0,
+  "height_mm": 3.0,
+  "volume_mm3": 3545.7
+ }
+}
