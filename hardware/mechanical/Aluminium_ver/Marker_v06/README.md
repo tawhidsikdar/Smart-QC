@@ -14,12 +14,42 @@ No shop in Bangladesh sells either v0.5 spring. We checked Robotics BD, bdtronic
 
 | Part | v0.6 | Reprint? |
 |---|---|---|
-| **F pen clamp** | The coil pen spring is replaced by **two printed leaf springs** on F's top face. Each leaf grows from a pillar at F's downstream end and runs upstream, 7 mm above F's top. A bump at its free end presses on the cap's underside. When the pen group has risen 4.0 mm in the carriage, the pillars meet the cap and stop it. The V, bands, window, bolt hole and nut slot are unchanged. | **Yes** (F_pen_clamp_v06.stl) |
+| **F pen clamp** | The coil pen spring is replaced by **two printed leaf springs** on F's top face. Each leaf grows from a pillar at F's downstream end and runs upstream, 7 mm above F's top. A bump at its free end presses on the cap's underside. When the pen group has risen 4.0 mm in the carriage, the pillars meet the cap and stop it. The V, bands and window are unchanged. **M6 change:** the M3 nut slot is filled and the bolt hole is now a printed M6 × 1.0 thread (see below). | **Yes** (needs a new STL, see below) |
 | **E carriage cap** | The 0.6 mm groove for the coil spring is removed, because the upper leaf's bump would catch on it. Otherwise identical. | **Yes** (E_carriage_cap_v06.stl) |
 | **Lift spring** | **Left out.** The crank pin runs in a closed 3.3 mm yoke slot, so the servo lifts the carriage as well as pushing it down. | — |
-| A, B, C, C2, D, K, H | Unchanged. B's spring post and D's spring tab stay but are not used. | No (use the v0.5 STLs, copied here) |
+| **D pen carriage** | **M6 change:** the clamp-screw slot is widened from 3.9 to 6.6 mm. Otherwise as v0.5. | **Yes** (needs a new STL, see below) |
+| **Knob-screw (new, replaces K + M3 bolt + M3 nut)** | **M6 change:** one printed PETG part: the v0.5 knob K with an M6 × 1.0 × 30 screw grown out of it. | **Yes** (needs a new STL, see below) |
+| A, B, C, C2, H | Unchanged. B's spring post and D's spring tab stay but are not used. | No (use the v0.5 STLs, copied here) |
 
-**Not bought any more:** pen spring, lift spring, M3 × 18 anchor screw, M3 nylock nut. The buying list is updated.
+**Not bought any more:** pen spring, lift spring, M3 × 18 anchor screw, M3 nylock nut, and (M6 change) the M3 × 30 clamp bolt and its M3 nut. The buying list is updated for the springs, but not yet for the M6 change.
+
+## M6 printed knob-screw (10 Dec 2026, later the same day)
+
+The M3 × 30 clamp bolt, its nut and the knob K are replaced by **one printed M6 knob-screw** that threads straight into F. There's no metal hardware left in the pen clamp. Printed M3 threads are too fine to print well; M6 × 1.0 is about the smallest size that prints reliably.
+
+| Part | Change (SolidWorks, on the imported v0.6 bodies) |
+|---|---|
+| **F pen clamp** (`MK6_F_pen_clamp.SLDPRT`) | Nut slot filled solid. Bolt hole bored Ø5.1 and cut with an M6 × 1.0 tap thread through F's whole outer wall (X −247.6 to −240.5, about 7 mm, so about 7 threads engage). The thread starts 1.5 mm outside the face, so the first turn is complete right at the entry (no uncut lip). |
+| **D pen carriage** (`MK6_D_pen_carriage.SLDPRT`) | Clamp-screw slot widened from 3.9 to 6.6 mm, same centres and travel (7.5 mm). D keeps at least 5 mm of wall around it. |
+| **Knob-screw** (`MK6_M6x30_knob_screw.SLDPRT`, new) | Knob K's shape (Ø16, 8 mm) with its head pocket and the Ø9 outer recess filled, so the outer face is flat for the bed. Shank Ø5.9 × 30 mm with an R1 fillet at the knob. M6 × 1.0 die thread from the tip back to 5 mm from the knob; the first 5 mm is a plain neck that runs in D's slot. |
+
+**Thread fit (measured on the models):** F's thread is about Ø5.1 at the crests and Ø6.2 at the roots, with a pitch diameter about Ø5.55. The screw is Ø5.9 major and about Ø4.8 minor. That leaves about 0.3 mm on the pitch diameter, about 0.17 mm axial play, and 0.15 mm a side at the crests, a normal fit for FDM threads. In a sweep of the screw through one pitch, there is a 0.15 mm wide window with zero overlap.
+
+**Strength (estimate):** the clamp needs about 20 N (2.5 N leaf push plus chalk drag, ×5). A finger on the Ø16 knob gives about 0.1 N·m, which is about 80 N of clamp force. About 7 mm of printed PETG thread strips at roughly 500 N. The screw core (Ø4.8) printed upright breaks at roughly 0.35 N·m of twist across the layers. That's 2–3× finger torque, so don't use pliers on the knob.
+
+**Printing:**
+- **Knob-screw:** print upright, knob face on the bed, no supports, in **PETG** (PLA creeps under the constant clamp load and the pen would loosen). Use 4 or more perimeters, or 100 % infill. Printed upright, the threads come out round and the screw is loaded in compression, which layer lines handle well.
+- **F:** as before (upright, support under the leaves only). The thread hole is then horizontal; if the top of it droops, run the screw in and out a few times to clean it up.
+- If the screw is too tight, reprint it with a smaller shank (Ø5.8); too loose, Ø6.0.
+- A steel M6 bolt also fits F's printed thread, if the printed screw wears out.
+
+**Assembly:** F goes into D's pocket with no nut. Thread the knob-screw in from outside D, through D's slot, into F.
+
+**Not done yet:**
+- **STLs are not exported.** `STL_print_ready/` still holds the M3 versions: `F_pen_clamp_v06.stl`, `D_pen_carriage.stl` and `K_clamp_knob.stl`. Don't print those for the M6 build; export F, D and the knob-screw from SolidWorks first.
+- The Python source (`source/marker_v06.py`), the STEP files and the visual assembly guide still show the M3 bolt and nut.
+- `MK6_M3x30_clamp_bolt.SLDPRT`, `MK6_M3_clamp_nut.SLDPRT` and `MK6_K_clamp_knob.SLDPRT` are no longer used by the assembly. They're kept unchanged for reference.
+- Nothing has been printed.
 
 ## Leaf springs
 
@@ -47,7 +77,7 @@ No shop in Bangladesh sells either v0.5 spring. We checked Robotics BD, bdtronic
 |---|---|
 | Moving-parts sweep: 29 positions from the end stop (Z 286.46) through PENB (288.96) to STOP (300.46), pens Ø6 / Ø10 / Ø14 / Ø20 | **0 clashes** (116 positions). F touches E only at the two bumps. The overlap stays within bump area × (preload + give), because the model draws the leaves undeflected. |
 | Leaf gaps at PENA | Leaf to Ø20 pen 0.85 mm, to Ø14 pen 3.85 mm; to D's pocket wall 0.3 mm (F's normal fit); to the cap screws and inserts 2.9 mm |
-| Over-travel | The pillars stop the pen group at 4.0 mm (crank −28.9°, 10.4° past PENB; the `servo_test` sketch overshoots about 8°). The bolt is then 3.5 mm from the end of its slot in D, so the pillars take the load, not the bolt. |
+| Over-travel | The pillars stop the pen group at 4.0 mm (crank −28.9°, 10.4° past PENB; the `servo_test` sketch overshoots about 8°). The bolt is then 3.5 mm from the end of its slot in D (M6 knob-screw in the 6.6 mm slot: 3.4 mm), so the pillars take the load, not the bolt. |
 | Masses (solid PETG) | F 10.0 g (v0.5: 9.5), E 4.5 g. Moving carriage without the pen 49.6 g. |
 | Servo | Torque at PENB 0.011 N·m; lifting the carriage with a 30 g pen 0.016 N·m (MG996R stall ≈ 0.9 N·m) |
 
@@ -61,7 +91,7 @@ Reports: `check_reports/rep_v06_a.json`, `rep_v06_b.json`.
 
 ## Assembly changes (these use the v0.5 step numbers; the v0.6 guide is renumbered)
 
-- **Step 7–9:** there is no pen spring to fit. Put F (nut in, leaves up) into D's pocket, then screw on the cap. The cap presses the two bumps down 0.8 mm, so you feel a light push while tightening the two M3 × 8.
+- **Step 7–9:** there is no pen spring to fit. Put F (leaves up; with the M6 knob-screw there is no nut) into D's pocket, then screw on the cap. The cap presses the two bumps down 0.8 mm, so you feel a light push while tightening the two M3 × 8.
 - **Step 10 (lift spring):** skipped. Don't fit the M3 × 18 anchor or the nylock.
 - **Check after fitting the cap:** push the pen up with a finger. It should rise about 4 mm against a light, even push and stop firmly. Let go and F should drop back onto the lip.
 - **Power-off:** without the lift spring, an unpowered servo may let the carriage sink until the pen wheel rests on the cloth. The firmware rule stays the same: send PENA before cutting the servo power.
@@ -70,7 +100,7 @@ Reports: `check_reports/rep_v06_a.json`, `rep_v06_b.json`.
 
 The model is built in `Smart-QC_github_copy`, a copy of GitHub `main` at `ad06005` (v0.5 merged), checked against GitHub by md5. Open `Smart-QC_github_copy\hardware\mechanical\Aluminium_ver\Assembly\ASSEMBLY_main#.SLDASM`, or the marker alone in `...\Aluminium_ver\Marker_v06\SmartQC_Marker_v06.SLDASM`.
 
-- **Moving the model:** it moves like v0.5 (crank, pen give, pen configurations D6/D10/D14/D20, knob screw M3 × 0.5, HEAD HEIGHT / HEAD ACROSS / PAD HEIGHT). Two limits are new:
+- **Moving the model:** it moves like v0.5 (crank, pen give, pen configurations D6/D10/D14/D20, knob screw, now M6 × 1.0, HEAD HEIGHT / HEAD ACROSS / PAD HEIGHT). Two limits are new:
   - **Carriage travel (stop .. leaf end stop):** 0–14.0 mm.
   - **Pen give in carriage (0 .. leaf end stop):** 0–4.0 mm.
 - **No springs in the model:** the pen spring, lift spring and M3 × 18 anchor are gone.
@@ -78,7 +108,8 @@ The model is built in `Smart-QC_github_copy`, a copy of GitHub `main` at `ad0600
 
 | SolidWorks check | Result |
 |---|---|
-| Parts and groups | 24 parts imported. Clamp group: knob screw right-hand M3 × 0.5 (0.125 mm back = −90.0°); pens D6/D10/D14/D20 each at their place (bolt +8.619 / +4.309 / 0 / −6.464 mm) |
+| Parts and groups | 24 parts imported. Clamp group: knob screw right-hand M3 × 0.5 (0.125 mm back = −90.0°); pens D6/D10/D14/D20 each at their place (bolt +8.619 / +4.309 / 0 / −6.464 mm). **M6 change:** clamp group is now F, the knob-screw and the pens (K and the nut removed). Mate "Knob screw M6 x 1.0" (1 rev per mm) replaces the M3 screw mate. All four pen configurations rebuild with no mate or feature errors, and the screw tip is at +8.619 / +4.309 / 0 / −6.464 mm, as before. |
+| M6 knob-screw fit (10 Dec) | Screw against F, by body intersection, in all four pen configurations of the marker: **0 mm³** (threads in phase). Screw against D, the cap and the pens: no interference. SolidWorks' screw mate only couples motion while dragging; it doesn't re-solve the absolute screw angle per configuration. So the screw angle was set by hand in each marker configuration so the modelled threads mesh. If you drag the knob, the threads may show a small overlap until the configuration is re-applied. Other interferences are as before: the leaf bumps against the cap, the servo horn screw, the crank screws and the pin. |
 | Marker | 11/11 components at their design place, no mate errors |
 | Positions (`check_reports/SW_mechanism_check.json`) | STOP, PENA, wheel contact, PENB and the leaf end stop are all exactly at the expected carriage height, pen give and crank angle, and inside every limit. **MECHANISM CHECK: ALL OK** |
 | Interference, marker alone | PENA and PENB: 7 overlaps each, all designed (threads drawn solid, press-fit pin, the two bumps: 5.1 + 2.6 mm³ at PENA, 15.7 + 8.3 mm³ at PENB, the same as bump area × compression); 0 to review |
