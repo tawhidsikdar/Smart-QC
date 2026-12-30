@@ -1,0 +1,91 @@
+PULL ROLLERS AND COUPLERS - A1 MINI AND H2C                       31 Dec 2026, made by Claude
+
+Nothing here has been printed yet. The fit was checked on the computer only,
+so print the fit test at home first and try it on your real shafts.
+
+
+WHAT TO BUY
+  4 x M5 x 16 grub screw (M5 x 12 also works)
+  4 x M5 nut (normal hex nut, 8 mm wide)
+  1 x 2.5 mm hex key (Allen key) for the grub screws, if you do not have one
+
+
+YOUR SHAFTS (measured by you on 31 Dec)
+  Done:  both shafts are about 460 mm long and have the two flats, about 330 mm apart.
+         The screws need 330 mm. From 325 to 335 mm they still land fully on the flats.
+  To do: 1. Middle part: must be 8.0 mm thick. The fit test shows this too.
+         2. End parts: the CAD says 7.5 mm, but the bearings and the big pulley have 8 mm holes.
+            Measure them with a caliper before you fit the bearings.
+         3. Take off any tape where the roller sits, and smooth sharp edges on the flats.
+
+
+PRINT IN THIS ORDER (open in Bambu Studio, slice, look at the preview, print)
+  File                            Time     Plastic   What
+  AT HOME, A1 MINI
+  0_HOME_fit_test_A1_mini         2.6 h     62 g     1 coupler + a 40 mm piece of roller
+  AT IUT, H2C (only after the home test is good)
+  2_three_more_couplers_H2C       4.3 h     82 g     3 couplers; the good one from home is number 4
+  3_two_rollers_H2C               9.5 h    218 g     per roller; plate 1 and plate 2 are the same
+
+  File 1_PRINT_FIRST_fit_test_H2C is the same test for the H2C. You can skip it if the home test is good.
+
+  Test at home, on both shafts:
+    - The coupler slides on the shaft by hand and does not rattle.
+    - Its teeth go fully into both ends of the test piece, by hand or with a light push.
+    - The nut drops into its pocket.
+  Too tight or too loose? Stop and change the coupler before printing at IUT.
+
+  At IUT print file 2 first. Take a shaft and the test piece from home with you and try the 3 couplers.
+  Two printers never print exactly the same size. If they fit, print the rollers (file 3).
+
+
+SETTINGS (already in the files)
+  A1 mini file: 0.4 mm nozzle, Textured PEI plate, Generic PLA (220 C, bed 65 C), the same walls, filling and
+  outer wall speed as on the H2C. Use PLA at home too if you can: PETG comes out a little different.
+  H2C files:
+  Bambu Lab H2C, 0.4 mm nozzle, Textured PEI plate, Generic PLA (220 C, bed 55 C)
+  Profile "0.20mm High Quality @BBL H2C": slow outer wall (60 mm/s), so the roller comes out round
+                       Roller                     Coupler
+  Walls                5                          6
+  Filling              20 % gyroid                40 % gyroid
+  Supports             only in the 6 bottom       none
+                       notches
+  Brim                 8 mm                       automatic
+  The 40 mm test piece uses 6 walls and 10 % filling to save time. This does not change the fit.
+  Another PLA? Choose your own filament in Bambu Studio. Dry it first: a roller prints for 9.5 hours.
+  Print one roller per plate, as set up.
+
+
+AFTER PRINTING
+  Clean the brim and the supports out of the notches completely, or the coupler will not go in.
+
+
+PUTTING IT TOGETHER (see how_it_fits.png)
+  Do this before the shaft goes between the two side plates.
+  1. Drop an M5 nut into the pocket of each coupler, one corner pointing down.
+  2. Turn the grub screw in from the outside until it just holds the nut.
+  3. Slide coupler, roller, coupler onto the shaft, teeth into the notches. No gaps.
+  4. Turn both screws to the side of the flats. Tighten until snug, not hard: it is plastic.
+  5. The screw ends must be below the surface. Check them again after the first day of running.
+  Total length: 345 mm. Do this for both rollers.
+
+
+WHAT CHANGED AGAINST roller_shaft_coupler_V2
+  Hole for the shaft     was 9 mm with a flat side: an 8 mm shaft sat 0.5 mm off centre
+                         now 8.3 mm, round and centred
+  Teeth                  were 8.8 mm wide in 10 mm notches (about 1.4 mm play at the cloth)
+                         now 9.6 mm (about 0.4 mm play at the cloth)
+  Screw                  was a plain 5.5 mm hole without a thread; now an M5 nut sits inside
+  Not changed            44 mm outside, 20 mm body, tooth length and the place of the screw
+  The roller has exactly the same size as pinch_roller_V2. Only its surface in the file is finer.
+
+
+CHECKED ON THE COMPUTER
+  - Coupler in roller: no collision, 0.2 mm free on each side of a tooth, at both ends.
+  - Frame (assembly of 9 Dec): 4.8 mm and 17.5 mm free between the couplers and the bearings.
+  - All files sliced in Bambu Studio without a warning. Outside 44.00 mm over the full height.
+
+
+LATER
+  Rubber makes the roller thicker. Measure the diameter with the rubber on and give the number
+  to the software (steps per mm = 1018.59 / diameter).
